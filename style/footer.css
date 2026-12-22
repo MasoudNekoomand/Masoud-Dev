@@ -1,0 +1,145 @@
+/* ==========================================================================
+   footer.css
+   Site footer: brand + tagline, quick links, contact info, socials,
+   bottom bar and the floating back-to-top button.
+   ========================================================================== */
+
+.site-footer {
+  position: relative;
+  padding-top: 4rem;
+  background: var(--footer-bg);
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* ---------- Brand column ---------- */
+.footer-brand .brand {
+  margin-bottom: 1.1rem;
+}
+
+.footer-tagline {
+  max-width: 340px;
+  font-size: 0.93rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+/* ---------- Link columns ---------- */
+.footer-title {
+  margin-bottom: 1.2rem;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer-links a {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  transition: color 0.25s var(--ease), padding-inline-start 0.25s var(--ease);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+  padding-inline-start: 4px;
+}
+
+.footer-contact li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.footer-contact svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.footer-contact a {
+  overflow-wrap: anywhere;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.3rem;
+}
+
+.footer-socials .social-link {
+  width: 38px;
+  height: 38px;
+}
+
+.footer-socials .social-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Bottom bar ---------- */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border);
+}
+
+.footer-bottom .heart {
+  color: var(--accent);
+}
+
+/* ---------- Back to top ---------- */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--accent-dark);
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 12px 30px -10px var(--accent-glow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease),
+    visibility 0.35s var(--ease), background-color 0.25s var(--ease);
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.back-to-top:hover {
+  background: var(--accent-light);
+  transform: translateY(-4px);
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+}

@@ -1,0 +1,144 @@
+/* ==========================================================================
+   skills.css
+   Skills section: three feature cards with icons, descriptions and tag lists.
+   ========================================================================== */
+
+.skills {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.skills::before {
+  content: "";
+  position: absolute;
+  top: -220px;
+  right: -160px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(25, 227, 194, 0.1), transparent 65%);
+  pointer-events: none;
+}
+
+.skills .container {
+  position: relative;
+  z-index: 1;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* ---------- Card ---------- */
+.skill-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.75rem;
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+/* Animated top accent line on hover */
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--ease);
+}
+
+.skill-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-8px);
+}
+
+.skill-card:hover::before {
+  transform: scaleX(1);
+}
+
+.skill-num {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.skill-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.4rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(25, 227, 194, 0.25);
+  border-radius: 16px;
+  transition: color 0.35s var(--ease), background-color 0.35s var(--ease),
+    transform 0.45s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.skill-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.skill-card:hover .skill-icon {
+  color: var(--accent-dark);
+  background: var(--accent);
+  box-shadow: 0 12px 26px -10px var(--accent-glow);
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.skill-title {
+  margin-bottom: 0.6rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.skill-desc {
+  margin-bottom: 1.3rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* ---------- Tags ---------- */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.skill-tags li {
+  padding: 0.38rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--chip-text);
+  background: var(--chip-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.skill-card:hover .skill-tags li {
+  color: var(--accent);
+  background: var(--accent-tint);
+  border-color: var(--accent-border-soft);
+}

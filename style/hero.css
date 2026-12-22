@@ -1,0 +1,416 @@
+/* ==========================================================================
+   hero.css
+   Full-screen hero: headline, typing role, CTAs, socials, code card visual,
+   floating chips, scroll hint and the technology marquee strip.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 56px) 0 96px;
+  overflow: hidden;
+}
+
+/* ---------- Background layers ---------- */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+}
+
+.glow-1 {
+  top: -170px;
+  right: -110px;
+  width: 540px;
+  height: 540px;
+  background: rgba(25, 227, 194, 0.2);
+  animation: floatY 12s ease-in-out infinite;
+}
+
+.glow-2 {
+  bottom: -190px;
+  left: -130px;
+  width: 440px;
+  height: 440px;
+  background: rgba(18, 140, 200, 0.16);
+  animation: floatY 15s ease-in-out infinite reverse;
+}
+
+.grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 25%, transparent 75%);
+}
+
+/* ---------- Layout ---------- */
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+/* ---------- Left column: copy ---------- */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  padding: 0.45rem 1rem 0.45rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border-soft);
+  border-radius: 999px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s infinite;
+}
+
+.hero-title {
+  margin-bottom: 1.1rem;
+  font-size: clamp(2.6rem, 5.6vw, 4.35rem);
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+}
+
+.hero-role {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  min-height: 1.7em;
+  margin-bottom: 1.3rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.7vw, 1.1rem);
+  color: var(--text-muted);
+}
+
+.role-prefix {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.typed {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.caret {
+  display: inline-block;
+  width: 9px;
+  height: 1.12em;
+  margin-left: 3px;
+  vertical-align: -0.16em;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+.hero-desc {
+  max-width: 540px;
+  margin-bottom: 2.2rem;
+  font-size: 1.075rem;
+  line-height: 1.78;
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.4rem;
+}
+
+.hero-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.hero-socials::before {
+  content: "";
+  width: 38px;
+  height: 1px;
+  margin-right: 0.35rem;
+  background: var(--border-strong);
+}
+
+/* ---------- Right column: visual ---------- */
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 460px;
+  padding: 28px 22px;
+  direction: ltr; /* decorative code window keeps its LTR layout in RTL mode */
+}
+
+.code-card {
+  width: 100%;
+  max-width: 450px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(19, 28, 40, 0.96), rgba(11, 17, 25, 0.96));
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 60px -24px rgba(25, 227, 194, 0.35);
+  transform: perspective(1300px) rotateY(-9deg) rotateX(3deg);
+  transition: transform 0.6s var(--ease);
+}
+
+.hero-visual:hover .code-card {
+  transform: perspective(1300px) rotateY(-3deg) rotateX(1deg) translateY(-5px);
+}
+
+.code-card-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border);
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dot-red {
+  background: #ff5f57;
+}
+.dot-yellow {
+  background: #febc2e;
+}
+.dot-green {
+  background: #28c840;
+}
+
+.code-file {
+  margin-left: auto;
+  font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.code-body {
+  padding: 1.4rem 1.5rem 1.6rem;
+  overflow-x: auto;
+  font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+  font-size: 0.86rem;
+  line-height: 1.88;
+  color: #c9d5e3;
+  tab-size: 2;
+}
+
+/* Syntax highlighting */
+.c-key {
+  color: #c792ea;
+}
+.c-var {
+  color: #82aaff;
+}
+.c-prop {
+  color: #7dcfff;
+}
+.c-str {
+  color: #5eead4;
+}
+.c-bool {
+  color: #ffb86c;
+}
+.c-op,
+.c-brace {
+  color: #8b98a9;
+}
+
+/* Emblem badge overlapping the code card */
+.hero-emblem {
+  position: absolute;
+  left: 2px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  background: #090d14;
+  border: 1px solid var(--border-strong);
+  border-radius: 28px;
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.8),
+    0 0 44px -12px var(--accent-glow);
+  z-index: 3;
+}
+
+.hero-emblem::before {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border: 1.5px dashed rgba(25, 227, 194, 0.38);
+  border-radius: 38px;
+  animation: spin 20s linear infinite;
+}
+
+.emblem-img {
+  width: 98px;
+  height: 98px;
+  object-fit: contain;
+  border-radius: 18px;
+  mix-blend-mode: screen;
+}
+
+/* Floating code chips */
+.float-chip {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+  font-size: 0.78rem;
+  color: var(--text);
+  white-space: nowrap;
+  background: rgba(13, 20, 29, 0.92);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.85);
+  animation: floatY 5.5s ease-in-out infinite;
+}
+
+.chip-1 {
+  top: 6px;
+  right: 4px;
+  color: var(--accent);
+  border-color: rgba(25, 227, 194, 0.35);
+}
+
+.chip-2 {
+  right: -4px;
+  bottom: 64px;
+  color: #c9d5e3;
+  animation-delay: 1.4s;
+}
+
+/* ---------- Scroll hint ---------- */
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  transform: translateX(-50%);
+  transition: color var(--transition);
+}
+
+.scroll-hint:hover {
+  color: var(--accent);
+}
+
+.scroll-mouse {
+  position: relative;
+  width: 22px;
+  height: 34px;
+  border: 1.5px solid currentColor;
+  border-radius: 12px;
+}
+
+.scroll-mouse::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 3px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  animation: scrollWheel 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollWheel {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+
+/* ---------- Technology marquee ---------- */
+.marquee {
+  position: relative;
+  z-index: 2;
+  direction: ltr;
+  padding: 1.05rem 0;
+  overflow: hidden;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding-right: 2.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.marquee-group .sep {
+  color: var(--accent);
+  font-weight: 600;
+}

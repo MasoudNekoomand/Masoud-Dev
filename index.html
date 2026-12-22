@@ -1,39 +1,884 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Glassmorphism</title>
+<html lang="en" dir="ltr" data-theme="dark" data-theme-mode="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masoud Nekoomand — Web Developer</title>
+  <meta name="description" content="Personal website of Masoud Nekoomand — web developer crafting clean, fast and accessible digital experiences.">
+  <meta name="author" content="Masoud Nekoomand">
+  <meta name="theme-color" content="#070a0f">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Masoud Nekoomand — Web Developer">
+  <meta property="og:description" content="I turn ideas into fast, accessible and beautiful digital experiences.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/icon/logo.png">
+
+  <!-- Preferences (theme + language) applied before first paint -->
+  <script src="js/prefs.js"></script>
+
+  <!-- Favicons -->
+  <link rel="icon" href="assets/icon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icon/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon/apple-touch-icon.png">
+
+  <!-- Fonts: Latin (Inter / Space Grotesk / JetBrains Mono) + Persian (Vazirmatn) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles: base, one file per section, theme (light), rtl, responsive last -->
+  <link rel="stylesheet" href="style/base.css">
+  <link rel="stylesheet" href="style/header.css">
+  <link rel="stylesheet" href="style/hero.css">
+  <link rel="stylesheet" href="style/about.css">
+  <link rel="stylesheet" href="style/skills.css">
+  <link rel="stylesheet" href="style/projects.css">
+  <link rel="stylesheet" href="style/contact.css">
+  <link rel="stylesheet" href="style/footer.css">
+  <link rel="stylesheet" href="style/theme.css">
+  <link rel="stylesheet" href="style/rtl.css">
+  <link rel="stylesheet" href="style/responsive.css">
+
+  <noscript>
     <style>
-      body {
-        background: linear-gradient(351deg, orange, yellow, red);
-        position: relative;
-        min-height: 100vh;
-      }
-      div {
-        width: 500px;
-        height: 300px;
-        background: rgba(255, 255, 255, 0.5);
-        border-radius: 10px;
-        border: 2px solid #fff;
-        margin: 100px auto;
-        box-shadow: 0 0 10px red;
-        backdrop-filter: blur(2px);
-        -wibkit-backdrop-filter: blur(2px);
-      }
-      h1 {
-        z-index: -1;
-        letter-spacing: 20px;
-        font-size: 50px;
-        position: absolute;
-        top: 50px;
-        left: 300px;
-      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .nav { display: flex !important; }
     </style>
-  </head>
-  <body>
-    <div></div>
-    <h1>GLASS MORPHISM</h1>
-  </body>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Masoud Nekoomand — back to top" data-i18n-aria="brand.aria">
+        <img src="assets/icon/logo.png" alt="" class="brand-logo" width="66" height="42">
+        <span class="brand-text"><span class="brand-first" data-i18n="brand.first">Masoud</span><span class="brand-last" data-i18n="brand.last"> Nekoomand</span></span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary navigation" data-i18n-aria="nav.aria">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <!-- Theme + language controls -->
+        <div class="nav-tools">
+          <div class="switch theme-switch" role="group" aria-label="Theme" data-i18n-aria="theme.group">
+            <button type="button" class="switch-btn theme-btn" data-theme-mode="system" aria-label="System theme" title="System theme" data-i18n-aria="theme.system" data-i18n-title="theme.system" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </button>
+            <button type="button" class="switch-btn theme-btn" data-theme-mode="light" aria-label="Light mode" title="Light mode" data-i18n-aria="theme.light" data-i18n-title="theme.light" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+            <button type="button" class="switch-btn theme-btn" data-theme-mode="dark" aria-label="Dark mode" title="Dark mode" data-i18n-aria="theme.dark" data-i18n-title="theme.dark" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+          </div>
+
+          <div class="switch lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.group">
+            <button type="button" class="switch-btn lang-btn" data-lang="en" aria-label="English" title="English" lang="en" aria-pressed="true">
+              <!-- England flag -->
+              <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+                <rect width="60" height="40" fill="#ffffff"/>
+                <rect x="25" y="0" width="10" height="40" fill="#ce1124"/>
+                <rect x="0" y="15" width="60" height="10" fill="#ce1124"/>
+              </svg>
+            </button>
+            <button type="button" class="switch-btn lang-btn" data-lang="fa" aria-label="فارسی" title="فارسی" lang="fa" aria-pressed="false">
+              <!-- Iran flag -->
+              <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+                <rect width="60" height="13.34" fill="#239f40"/>
+                <rect y="13.33" width="60" height="13.34" fill="#ffffff"/>
+                <rect y="26.66" width="60" height="13.34" fill="#da0000"/>
+                <g fill="none" stroke="#da0000" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M30 13.6v12.8"/>
+                  <path d="M28.3 14.6c-2.4 1.8-2.4 9 0 10.8"/>
+                  <path d="M31.7 14.6c2.4 1.8 2.4 9 0 10.8"/>
+                  <path d="M25.6 16.2c-1.9 1.9-1.9 6.2 0 8.1"/>
+                  <path d="M34.4 16.2c1.9 1.9 1.9 6.2 0 8.1"/>
+                </g>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">
+          <span data-i18n="nav.hire">Hire Me</span>
+          <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+  <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+
+  <main id="main">
+
+    <!-- ============================================================
+         HERO
+    ============================================================= -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="glow glow-1"></span>
+        <span class="glow glow-2"></span>
+        <div class="grid-pattern"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.available">Available for new projects</span>
+          </p>
+
+          <h1 class="hero-title" data-i18n-html="hero.title">Hi, I'm <span class="text-gradient">Masoud<br>Nekoomand</span></h1>
+
+          <p class="hero-role">
+            <span class="role-prefix" dir="ltr" aria-hidden="true">&lt;/&gt;</span>
+            <span class="role-text"><span data-i18n="hero.buildPrefix">I build</span> <span class="typed" id="typed-text">modern web experiences.</span><span class="role-suffix" data-i18n="hero.buildSuffix"></span><span class="caret" aria-hidden="true"></span></span>
+          </p>
+
+          <p class="hero-desc" data-i18n="hero.desc">
+            I'm a web developer who turns ideas into fast, accessible and beautiful digital
+            experiences — writing clean code with a sharp eye for design and detail.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero.ctaWork">View My Work</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost">
+              <span data-i18n="hero.ctaTalk">Let's Talk</span>
+              <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <ul class="hero-socials" aria-label="Social links" data-i18n-aria="social.list">
+            <!-- TODO: replace "#" with your real profile URLs -->
+            <li>
+              <a href="#" class="social-link" aria-label="GitHub profile" data-i18n-aria="social.github">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="social-link" aria-label="LinkedIn profile" data-i18n-aria="social.linkedin">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="social-link" aria-label="X (Twitter) profile" data-i18n-aria="social.x">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.46l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:hello@masoudnekoomand.dev" class="social-link" aria-label="Send an email" data-i18n-aria="social.email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="code-card" aria-hidden="true">
+            <div class="code-card-bar">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+              <span class="code-file">masoud.js</span>
+            </div>
+            <pre class="code-body"><code><span class="c-key">const</span> <span class="c-var">masoud</span> <span class="c-op">=</span> <span class="c-brace">{</span>
+  <span class="c-prop">name</span><span class="c-op">:</span> <span class="c-str">"Masoud Nekoomand"</span><span class="c-op">,</span>
+  <span class="c-prop">role</span><span class="c-op">:</span> <span class="c-str">"Web Developer"</span><span class="c-op">,</span>
+  <span class="c-prop">focus</span><span class="c-op">:</span> <span class="c-str">"Clean &amp; fast UI"</span><span class="c-op">,</span>
+  <span class="c-prop">stack</span><span class="c-op">:</span> <span class="c-brace">[</span><span class="c-str">"HTML"</span><span class="c-op">,</span> <span class="c-str">"CSS"</span><span class="c-op">,</span> <span class="c-str">"JS"</span><span class="c-brace">]</span><span class="c-op">,</span>
+  <span class="c-prop">loves</span><span class="c-op">:</span> <span class="c-str">"Pixel-perfect code"</span><span class="c-op">,</span>
+  <span class="c-prop">hireable</span><span class="c-op">:</span> <span class="c-bool">true</span>
+<span class="c-brace">}</span><span class="c-op">;</span></code></pre>
+          </div>
+
+          <div class="hero-emblem" aria-hidden="true">
+            <img src="assets/icon/logo.png" alt="" class="emblem-img" width="100" height="100">
+          </div>
+
+          <span class="float-chip chip-1" aria-hidden="true">&lt;CleanCode /&gt;</span>
+          <span class="float-chip chip-2" aria-hidden="true">{ responsive: true }</span>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll down to the about section" data-i18n-aria="hero.scrollAria">
+        <span class="scroll-mouse" aria-hidden="true"></span>
+        <span data-i18n="hero.scroll">Scroll</span>
+      </a>
+    </section>
+
+    <!-- ============================================================
+         MARQUEE
+    ============================================================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>HTML5</span><span class="sep">/</span>
+          <span>CSS3</span><span class="sep">/</span>
+          <span>JavaScript</span><span class="sep">/</span>
+          <span>React</span><span class="sep">/</span>
+          <span>Node.js</span><span class="sep">/</span>
+          <span>Responsive Design</span><span class="sep">/</span>
+          <span>UI / UX</span><span class="sep">/</span>
+          <span>Git &amp; GitHub</span><span class="sep">/</span>
+          <span>Performance</span><span class="sep">/</span>
+          <span>Accessibility</span><span class="sep">/</span>
+        </div>
+        <div class="marquee-group">
+          <span>HTML5</span><span class="sep">/</span>
+          <span>CSS3</span><span class="sep">/</span>
+          <span>JavaScript</span><span class="sep">/</span>
+          <span>React</span><span class="sep">/</span>
+          <span>Node.js</span><span class="sep">/</span>
+          <span>Responsive Design</span><span class="sep">/</span>
+          <span>UI / UX</span><span class="sep">/</span>
+          <span>Git &amp; GitHub</span><span class="sep">/</span>
+          <span>Performance</span><span class="sep">/</span>
+          <span>Accessibility</span><span class="sep">/</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         ABOUT
+    ============================================================= -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="about.tag">// 01. about me</span>
+          <h2 class="section-title" data-i18n-html="about.title">Get to <span class="text-gradient">know me</span></h2>
+          <p class="section-sub" data-i18n="about.sub">A quick look at who I am and what I bring to the table.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-frame">
+              <img src="assets/icon/logo.png" alt="Masoud Nekoomand monogram logo" class="about-logo" width="512" height="512" data-i18n-alt="about.logoAlt">
+              <span class="about-tag about-tag-1">&lt;developer /&gt;</span>
+              <span class="about-tag about-tag-2">{ problem_solver }</span>
+            </div>
+
+            <div class="about-stats">
+              <div class="stat">
+                <span class="stat-number"><span class="stat-num" data-count="3">0</span><span class="stat-plus">+</span></span>
+                <span class="stat-label" data-i18n="about.stat1">Years of Experience</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number"><span class="stat-num" data-count="25">0</span><span class="stat-plus">+</span></span>
+                <span class="stat-label" data-i18n="about.stat2">Projects Completed</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number"><span class="stat-num" data-count="12">0</span><span class="stat-plus">+</span></span>
+                <span class="stat-label" data-i18n="about.stat3">Happy Clients</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content reveal" style="--delay: 120ms;">
+            <h3 class="about-heading" data-i18n="about.heading">Web developer &amp; problem solver, based in the digital world.</h3>
+            <p data-i18n-html="about.p1">
+              I'm <strong>Masoud Nekoomand</strong>, a developer who enjoys living at the intersection of
+              code and design. What started as curiosity about how websites work has grown into a
+              passion for building products that feel effortless to use.
+            </p>
+            <p data-i18n="about.p2">
+              From the first wireframe to the final deploy, I care about clean architecture, smooth
+              interactions and pages that load fast on every device. When I'm not coding, I'm usually
+              exploring new tools, refining my craft, or helping others bring their ideas online.
+            </p>
+
+            <ul class="about-info">
+              <li>
+                <span class="info-label" data-i18n="about.info.nameLabel">Name</span>
+                <span class="info-value" data-i18n="about.info.nameValue">Masoud Nekoomand</span>
+              </li>
+              <li>
+                <span class="info-label" data-i18n="about.info.roleLabel">Role</span>
+                <span class="info-value" data-i18n="about.info.roleValue">Web Developer</span>
+              </li>
+              <li>
+                <span class="info-label" data-i18n="about.info.availLabel">Availability</span>
+                <span class="info-value text-accent" data-i18n="about.info.availValue">Open to work</span>
+              </li>
+              <li>
+                <span class="info-label" data-i18n="about.info.locLabel">Location</span>
+                <span class="info-value" data-i18n="about.info.locValue">Remote / Worldwide</span>
+              </li>
+            </ul>
+
+            <a href="#contact" class="btn btn-primary">
+              <span data-i18n="about.cta">Let's Work Together</span>
+              <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SKILLS
+    ============================================================= -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="skills.tag">// 02. skills</span>
+          <h2 class="section-title" data-i18n-html="skills.title">What I <span class="text-gradient">work with</span></h2>
+          <p class="section-sub" data-i18n="skills.sub">The tools and technologies I use to bring ideas to life on the web.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <span class="skill-num" data-i18n="skills.num1">01</span>
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="skill-title" data-i18n="skills.f1.title">Frontend Development</h3>
+            <p class="skill-desc" data-i18n="skills.f1.desc">
+              Crafting responsive, accessible interfaces with modern HTML, CSS and JavaScript —
+              pixel-perfect on every screen size.
+            </p>
+            <ul class="skill-tags">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>React</li>
+              <li data-i18n="skills.responsive">Responsive Design</li>
+              <li>Sass</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal" style="--delay: 120ms;">
+            <span class="skill-num" data-i18n="skills.num2">02</span>
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <h3 class="skill-title" data-i18n="skills.b1.title">Backend Development</h3>
+            <p class="skill-desc" data-i18n="skills.b1.desc">
+              Building reliable server-side logic, clean REST APIs and well-structured databases
+              that power smooth web applications.
+            </p>
+            <ul class="skill-tags">
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>REST APIs</li>
+              <li>MongoDB</li>
+              <li>SQL</li>
+              <li>Firebase</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal" style="--delay: 240ms;">
+            <span class="skill-num" data-i18n="skills.num3">03</span>
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3 class="skill-title" data-i18n="skills.t1.title">Tools &amp; Workflow</h3>
+            <p class="skill-desc" data-i18n="skills.t1.desc">
+              A tidy, efficient workflow: version control, component-driven design and build
+              tooling that keeps projects maintainable.
+            </p>
+            <ul class="skill-tags">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>VS Code</li>
+              <li>Figma</li>
+              <li>Vite</li>
+              <li>Webpack</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROJECTS
+    ============================================================= -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="projects.tag">// 03. projects</span>
+          <h2 class="section-title" data-i18n-html="projects.title">Selected <span class="text-gradient">work</span></h2>
+          <p class="section-sub" data-i18n="projects.sub">A few things I've designed and built recently. Filter by category to explore.</p>
+        </div>
+
+        <div class="project-filters reveal" role="group" aria-label="Filter projects by category" data-i18n-aria="projects.filterAria">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter.all">All</button>
+          <button type="button" class="filter-btn" data-filter="web" data-i18n="filter.web">Web Apps</button>
+          <button type="button" class="filter-btn" data-filter="landing" data-i18n="filter.landing">Landing Pages</button>
+          <button type="button" class="filter-btn" data-filter="ui" data-i18n="filter.ui">UI Concepts</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumb" style="--hue: 170;">
+              <span class="project-num">01</span>
+              <div class="thumb-browser">
+                <div class="thumb-bar"><span></span><span></span><span></span></div>
+                <div class="thumb-body">
+                  <div class="thumb-line accent w-40"></div>
+                  <div class="thumb-line w-80"></div>
+                  <div class="thumb-grid">
+                    <div class="thumb-tile"></div>
+                    <div class="thumb-tile"></div>
+                    <div class="thumb-tile"></div>
+                  </div>
+                  <div class="thumb-line w-60"></div>
+                  <div class="thumb-line w-90"></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="p1.cat">Web App</span>
+                <span class="project-year" data-i18n="p1.year">2026</span>
+              </div>
+              <h3 class="project-title" data-i18n="p1.title">Pulse Analytics Dashboard</h3>
+              <p class="project-desc" data-i18n="p1.desc">
+                A real-time analytics dashboard with interactive charts, dark mode and a
+                modular component structure.
+              </p>
+              <ul class="project-tags">
+                <li>React</li>
+                <li>Chart.js</li>
+                <li>REST API</li>
+              </ul>
+              <div class="project-links">
+                <!-- TODO: replace "#" with real project links -->
+                <a href="#" class="project-link"><span data-i18n="projects.liveDemo">Live Demo</span>
+                  <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="#" class="project-link"><span data-i18n="projects.sourceCode">Source Code</span>
+                  <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="landing" style="--delay: 120ms;">
+            <div class="project-thumb" style="--hue: 205;">
+              <span class="project-num">02</span>
+              <div class="thumb-browser">
+                <div class="thumb-bar"><span></span><span></span><span></span></div>
+                <div class="thumb-body">
+                  <div class="thumb-line accent w-70"></div>
+                  <div class="thumb-line accent w-50"></div>
+                  <div class="thumb-line w-90"></div>
+                  <div class="thumb-grid">
+                    <div class="thumb-tile"></div>
+                    <div class="thumb-tile"></div>
+                    <div class="thumb-tile"></div>
+                  </div>
+                  <div class="thumb-line w-60"></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="p2.cat">Landing Page</span>
+                <span class="project-year" data-i18n="p2.year">2025</span>
+              </div>
+              <h3 class="project-title" data-i18n="p2.title">DevFolio Landing</h3>
+              <p class="project-desc" data-i18n="p2.desc">
+                A conversion-focused landing page for a SaaS product with smooth scroll
+                animations and a fully responsive layout.
+              </p>
+              <ul class="project-tags">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+              </ul>
+              <div class="project-links">
+                <a href="#" class="project-link"><span data-i18n="projects.liveDemo">Live Demo</span>
+                  <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="#" class="project-link"><span data-i18n="projects.sourceCode">Source Code</span>
+                  <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web" style="--delay: 240ms;">
+            <div class="project-thumb" style="--hue: 265;">
+              <span class="project-num">03</span>
+              <div class="thumb-browser">
+                <div class="thumb-bar"><span></span><span></span><span></span></div>
+                <div class="thumb-body">
+                  <div class="thumb-line accent w-30"></div>
+                  <div class="thumb-grid">
+                    <div class="thumb-tile"></div>
+                    <div class="thumb-tile"></div>
+                    <div class="thumb-tile"></div>
+                  </div>
+                  <div class="thumb-line w-80"></div>
+                  <div class="thumb-line w-50"></div>
+                  <div class="thumb-line w-70"></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="p3.cat">Web App</span>
+                <span class="project-year" data-i18n="p3.year">2025</span>
+              </div>
+              <h3 class="project-title" data-i18n="p3.title">TaskFlow Manager</h3>
+              <p class="project-desc" data-i18n="p3.desc">
+                A lightweight task manager with drag-and-drop boards, filters and offline
+                persistence — fast, private and installable.
+              </p>
+              <ul class="project-tags">
+                <li>JavaScript</li>
+                <li>CSS Grid</li>
+                <li>LocalStorage</li>
+              </ul>
+              <div class="project-links">
+                <a href="#" class="project-link"><span data-i18n="projects.liveDemo">Live Demo</span>
+                  <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="#" class="project-link"><span data-i18n="projects.sourceCode">Source Code</span>
+                  <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ui">
+            <div class="project-thumb" style="--hue: 325;">
+              <span class="project-num">04</span>
+              <div class="thumb-browser">
+                <div class="thumb-bar"><span></span><span></span><span></span></div>
+                <div class="thumb-body">
+                  <div class="thumb-line accent w-50"></div>
+                  <div class="thumb-grid">
+                    <div class="thumb-tile"></div>
+                    <div class="thumb-tile"></div>
+                    <div class="thumb-tile"></div>
+                  </div>
+                  <div class="thumb-line w-90"></div>
+                  <div class="thumb-line w-70"></div>
+                  <div class="thumb-line w-40"></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="p4.cat">UI Concept</span>
+                <span class="project-year" data-i18n="p4.year">2025</span>
+              </div>
+              <h3 class="project-title" data-i18n="p4.title">Nebula UI Kit</h3>
+              <p class="project-desc" data-i18n="p4.desc">
+                A dark-first design system exploring glass surfaces, soft gradients and
+                reusable component tokens in Figma.
+              </p>
+              <ul class="project-tags">
+                <li>Figma</li>
+                <li data-i18n="skills.designSystem">Design System</li>
+                <li data-i18n="skills.components">Components</li>
+              </ul>
+              <div class="project-links">
+                <a href="#" class="project-link"><span data-i18n="projects.viewConcept">View Concept</span>
+                  <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="#" class="project-link"><span data-i18n="projects.caseStudy">Case Study</span>
+                  <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="landing" style="--delay: 120ms;">
+            <div class="project-thumb" style="--hue: 30;">
+              <span class="project-num">05</span>
+              <div class="thumb-browser">
+                <div class="thumb-bar"><span></span><span></span><span></span></div>
+                <div class="thumb-body">
+                  <div class="thumb-line accent w-60"></div>
+                  <div class="thumb-line w-80"></div>
+                  <div class="thumb-grid">
+                    <div class="thumb-tile"></div>
+                    <div class="thumb-tile"></div>
+                    <div class="thumb-tile"></div>
+                  </div>
+                  <div class="thumb-line accent w-30"></div>
+                  <div class="thumb-line w-70"></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="p5.cat">Landing Page</span>
+                <span class="project-year" data-i18n="p5.year">2024</span>
+              </div>
+              <h3 class="project-title" data-i18n="p5.title">Brew &amp; Co. Coffee</h3>
+              <p class="project-desc" data-i18n="p5.desc">
+                A warm, inviting landing page for a specialty coffee shop with a menu showcase,
+                story section and location finder.
+              </p>
+              <ul class="project-tags">
+                <li>HTML5</li>
+                <li>Sass</li>
+                <li>GSAP</li>
+              </ul>
+              <div class="project-links">
+                <a href="#" class="project-link"><span data-i18n="projects.liveDemo">Live Demo</span>
+                  <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="#" class="project-link"><span data-i18n="projects.sourceCode">Source Code</span>
+                  <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web" style="--delay: 240ms;">
+            <div class="project-thumb" style="--hue: 148;">
+              <span class="project-num">06</span>
+              <div class="thumb-browser">
+                <div class="thumb-bar"><span></span><span></span><span></span></div>
+                <div class="thumb-body">
+                  <div class="thumb-line accent w-50"></div>
+                  <div class="thumb-line w-90"></div>
+                  <div class="thumb-grid">
+                    <div class="thumb-tile"></div>
+                    <div class="thumb-tile"></div>
+                    <div class="thumb-tile"></div>
+                  </div>
+                  <div class="thumb-line w-80"></div>
+                  <div class="thumb-line w-40"></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="p6.cat">Web App</span>
+                <span class="project-year" data-i18n="p6.year">2024</span>
+              </div>
+              <h3 class="project-title" data-i18n="p6.title">CoinPulse Tracker</h3>
+              <p class="project-desc" data-i18n="p6.desc">
+                A crypto price tracker with live market data, watchlists and sparkline charts,
+                built for speed and clarity.
+              </p>
+              <ul class="project-tags">
+                <li>React</li>
+                <li>REST API</li>
+                <li>Vite</li>
+              </ul>
+              <div class="project-links">
+                <a href="#" class="project-link"><span data-i18n="projects.liveDemo">Live Demo</span>
+                  <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="#" class="project-link"><span data-i18n="projects.sourceCode">Source Code</span>
+                  <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT
+    ============================================================= -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="contact.tag">// 04. contact</span>
+          <h2 class="section-title" data-i18n-html="contact.title">Let's build <span class="text-gradient">something great</span></h2>
+          <p class="section-sub" data-i18n="contact.sub">Have a project, an idea or just want to say hi? My inbox is always open.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <h3 class="contact-heading" data-i18n="contact.heading">Have a project in mind? Let's talk about it.</h3>
+            <p class="contact-text" data-i18n="contact.text">
+              I'm currently open to freelance work, collaborations and full-time opportunities.
+              Drop me a message and I'll get back to you within 24 hours.
+            </p>
+
+            <ul class="contact-list">
+              <li class="contact-item">
+                <span class="contact-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+                </span>
+                <div>
+                  <span class="contact-label" data-i18n="contact.emailLabel">Email</span>
+                  <!-- TODO: replace with your real email -->
+                  <a href="mailto:hello@masoudnekoomand.dev" class="contact-value">hello@masoudnekoomand.dev</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <div>
+                  <span class="contact-label" data-i18n="contact.locLabel">Location</span>
+                  <span class="contact-value" data-i18n="contact.locValue">Remote / Worldwide</span>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <div>
+                  <span class="contact-label" data-i18n="contact.timeLabel">Response Time</span>
+                  <span class="contact-value" data-i18n="contact.timeValue">Within 24 hours</span>
+                </div>
+              </li>
+            </ul>
+
+            <ul class="contact-socials" aria-label="Social links" data-i18n-aria="social.list">
+              <li>
+                <a href="#" class="social-link" aria-label="GitHub profile" data-i18n-aria="social.github">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="social-link" aria-label="LinkedIn profile" data-i18n-aria="social.linkedin">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="social-link" aria-label="X (Twitter) profile" data-i18n-aria="social.x">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.46l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:hello@masoudnekoomand.dev" class="social-link" aria-label="Send an email" data-i18n-aria="social.email">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form reveal" id="contact-form" novalidate style="--delay: 120ms;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" data-i18n="form.name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="John Doe" autocomplete="name" required data-i18n-placeholder="form.namePh">
+                <span class="form-error" data-error-for="name"></span>
+              </div>
+              <div class="form-group">
+                <label for="email" data-i18n="form.email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="john@example.com" autocomplete="email" required data-i18n-placeholder="form.emailPh">
+                <span class="form-error" data-error-for="email"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject" data-i18n="form.subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Project inquiry" data-i18n-placeholder="form.subjectPh">
+              <span class="form-error" data-error-for="subject"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message" data-i18n="form.message">Message</label>
+              <textarea id="message" name="message" rows="6" placeholder="Tell me about your project, timeline and goals..." required data-i18n-placeholder="form.messagePh"></textarea>
+              <span class="form-error" data-error-for="message"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submit-btn">
+              <span class="btn-label" data-i18n="form.send">Send Message</span>
+              <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand" aria-label="Masoud Nekoomand — back to top" data-i18n-aria="brand.aria">
+          <img src="assets/icon/logo.png" alt="" class="brand-logo" width="66" height="42">
+          <span class="brand-text"><span class="brand-first" data-i18n="brand.first">Masoud</span><span class="brand-last" data-i18n="brand.last"> Nekoomand</span></span>
+        </a>
+        <p class="footer-tagline" data-i18n="footer.tagline">
+          Building clean, fast and human-friendly web experiences — one line of code at a time.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title" data-i18n="footer.links">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title" data-i18n="footer.touch">Get In Touch</h4>
+        <ul class="footer-links footer-contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+            <a href="mailto:hello@masoudnekoomand.dev">hello@masoudnekoomand.dev</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span data-i18n="contact.locValue">Remote / Worldwide</span>
+          </li>
+        </ul>
+        <ul class="footer-socials" aria-label="Social links" data-i18n-aria="social.list">
+          <li>
+            <a href="#" class="social-link" aria-label="GitHub profile" data-i18n-aria="social.github">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="social-link" aria-label="LinkedIn profile" data-i18n-aria="social.linkedin">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="social-link" aria-label="X (Twitter) profile" data-i18n-aria="social.x">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.46l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> <span data-i18n="footer.copyright">Masoud Nekoomand. All rights reserved.</span></p>
+      <p data-i18n-html="footer.made">Designed &amp; built with <span class="heart" aria-hidden="true">&#9829;</span> and clean code.</p>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" data-i18n-aria="backToTop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+  </button>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
 </html>

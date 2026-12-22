@@ -1,0 +1,260 @@
+/* ==========================================================================
+   header.css
+   Fixed site header: brand, navigation links, CTA and mobile menu toggle.
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+.site-header.scrolled {
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom-color: var(--border);
+  box-shadow: var(--header-shadow);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* ---------- Brand ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 66px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 6px;
+  mix-blend-mode: screen;
+  transition: transform 0.45s var(--ease);
+}
+
+.brand:hover .brand-logo {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.brand-text {
+  font-family: var(--font-head);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.brand-last {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-radius: 8px;
+  transition: color 0.25s var(--ease);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.12rem;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s var(--ease);
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(0.55);
+}
+
+.nav-link.active {
+  color: var(--accent);
+}
+
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-cta {
+  flex-shrink: 0;
+}
+
+/* ---------- Theme & language switches ---------- */
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--tool-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.switch-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  color: var(--text-dim);
+  border-radius: 999px;
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.switch-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.switch-btn:hover {
+  color: var(--text);
+  background: var(--nav-hover-bg);
+}
+
+.switch-btn[aria-pressed="true"],
+.switch-btn[aria-pressed="true"]:hover {
+  color: var(--accent-dark);
+  background: var(--accent);
+  box-shadow: 0 4px 12px -4px var(--accent-glow);
+}
+
+.lang-switch .switch-btn {
+  width: 34px;
+}
+
+.flag {
+  width: 22px;
+  height: 15px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--border-strong);
+  opacity: 0.72;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.lang-btn:hover .flag {
+  opacity: 1;
+}
+
+.lang-btn[aria-pressed="true"] .flag {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* ---------- Mobile toggle (hidden on desktop) ---------- */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--tool-bg);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.nav-toggle:hover {
+  border-color: var(--accent-border);
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.35s var(--ease), opacity 0.25s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.nav-toggle.active {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.nav-toggle.active span {
+  background: var(--accent);
+}
+
+.nav-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Mobile menu backdrop ---------- */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(3, 5, 8, 0.6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s var(--ease), visibility 0.35s var(--ease);
+}
+
+.nav-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}

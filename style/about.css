@@ -1,0 +1,196 @@
+/* ==========================================================================
+   about.css
+   About section: logo showcase frame with floating tags, animated stats
+   and the biography column.
+   ========================================================================== */
+
+.about {
+  background: var(--bg);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 4.5rem;
+}
+
+/* ---------- Left column: visual + stats ---------- */
+.about-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.about-frame {
+  position: relative;
+  direction: ltr; /* keeps the showcase layout and code tags LTR in RTL mode */
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 0.92;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 20%, rgba(25, 227, 194, 0.18), transparent 55%),
+    linear-gradient(160deg, var(--surface-2), var(--bg-alt));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+
+/* Subtle grid inside the frame */
+.about-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(circle at center, #000 20%, transparent 78%);
+  mask-image: radial-gradient(circle at center, #000 20%, transparent 78%);
+  pointer-events: none;
+}
+
+/* Soft accent glow behind the logo */
+.about-frame::after {
+  content: "";
+  position: absolute;
+  width: 62%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(25, 227, 194, 0.28), transparent 68%);
+  border-radius: 50%;
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.about-logo {
+  position: relative;
+  z-index: 2;
+  width: 62%;
+  height: auto;
+  border-radius: 22px;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 30px rgba(25, 227, 194, 0.22));
+  transition: transform 0.6s var(--ease);
+}
+
+.about-frame:hover .about-logo {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.about-tag {
+  position: absolute;
+  z-index: 3;
+  padding: 0.5rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  background: rgba(9, 13, 19, 0.86);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.about-tag-1 {
+  top: 18px;
+  left: 18px;
+  color: var(--accent);
+  border-color: rgba(25, 227, 194, 0.35);
+}
+
+.about-tag-2 {
+  right: 18px;
+  bottom: 18px;
+  color: var(--text-muted);
+  animation: floatY 6s ease-in-out infinite;
+}
+
+/* Stats */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+
+.stat {
+  padding: 1.15rem 0.75rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: transform var(--transition), border-color var(--transition),
+    background-color var(--transition);
+}
+
+.stat:hover {
+  background: var(--surface-2);
+  border-color: var(--accent-border);
+  transform: translateY(-4px);
+}
+
+.stat-number {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.stat-plus {
+  color: var(--accent);
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* ---------- Right column: biography ---------- */
+.about-heading {
+  margin-bottom: 1.2rem;
+  font-size: clamp(1.35rem, 2.3vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.about-content p {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+.about-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.5rem;
+  margin: 1.8rem 0 2.2rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-info li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.info-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.info-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+}

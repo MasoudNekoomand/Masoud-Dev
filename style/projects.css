@@ -1,0 +1,302 @@
+/* ==========================================================================
+   projects.css
+   Projects section: filter buttons and a grid of project cards with
+   CSS-drawn browser preview thumbnails (hue controlled via --hue).
+   ========================================================================== */
+
+.projects {
+  background: var(--bg);
+}
+
+/* ---------- Filter buttons ---------- */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.filter-btn {
+  padding: 0.55rem 1.2rem;
+  font-family: var(--font-head);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  transition: color var(--transition), background-color var(--transition),
+    border-color var(--transition), box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  font-weight: 600;
+  color: var(--accent-dark);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px -10px var(--accent-glow);
+}
+
+/* ---------- Grid ---------- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+}
+
+/* ---------- Card ---------- */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.project-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-8px);
+}
+
+.project-card.is-hidden {
+  display: none;
+}
+
+.project-card.filter-in {
+  animation: cardIn 0.45s var(--ease) both;
+}
+
+/* ---------- Thumbnail (pure CSS browser mockup) ---------- */
+.project-thumb {
+  position: relative;
+  direction: ltr; /* thumbnail mockups always read left-to-right */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: radial-gradient(circle at 82% 0%, hsl(var(--hue) 85% 55% / 0.3), transparent 56%),
+    linear-gradient(150deg, hsl(var(--hue) 45% 14%), #0a0f16 78%);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(hsl(var(--hue) 80% 70% / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--hue) 80% 70% / 0.06) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.project-num {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: hsl(var(--hue) 90% 74%);
+}
+
+.thumb-browser {
+  position: relative;
+  z-index: 1;
+  width: 74%;
+  overflow: hidden;
+  background: rgba(9, 13, 19, 0.8);
+  border: 1px solid hsl(var(--hue) 60% 70% / 0.28);
+  border-radius: 12px;
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.7);
+  transform: translateY(12px) rotate(-2deg);
+  transition: transform 0.5s var(--ease);
+}
+
+.project-card:hover .thumb-browser {
+  transform: translateY(6px) rotate(0deg) scale(1.03);
+}
+
+.thumb-bar {
+  display: flex;
+  gap: 5px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.thumb-bar span {
+  width: 7px;
+  height: 7px;
+  background: hsl(var(--hue) 70% 65% / 0.7);
+  border-radius: 50%;
+}
+
+.thumb-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 12px 16px;
+}
+
+.thumb-line {
+  height: 7px;
+  background: hsl(var(--hue) 75% 70% / 0.3);
+  border-radius: 4px;
+}
+
+.thumb-line.accent {
+  background: hsl(var(--hue) 90% 62% / 0.88);
+}
+
+.w-30 {
+  width: 30%;
+}
+.w-40 {
+  width: 40%;
+}
+.w-50 {
+  width: 50%;
+}
+.w-60 {
+  width: 60%;
+}
+.w-70 {
+  width: 70%;
+}
+.w-80 {
+  width: 80%;
+}
+.w-90 {
+  width: 90%;
+}
+
+.thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 3px 0;
+}
+
+.thumb-tile {
+  height: 30px;
+  background: hsl(var(--hue) 75% 65% / 0.14);
+  border: 1px solid hsl(var(--hue) 75% 70% / 0.25);
+  border-radius: 6px;
+}
+
+.thumb-tile:nth-child(2) {
+  background: hsl(var(--hue) 85% 60% / 0.38);
+  border-color: hsl(var(--hue) 85% 65% / 0.5);
+}
+
+/* ---------- Card body ---------- */
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem 1.5rem 1.6rem;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.7rem;
+}
+
+.project-cat {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.project-year {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+.project-title {
+  margin-bottom: 0.55rem;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+  transition: color var(--transition);
+}
+
+.project-card:hover .project-title {
+  color: var(--accent);
+}
+
+.project-desc {
+  margin-bottom: 1.1rem;
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.3rem;
+}
+
+.project-tags li {
+  padding: 0.28rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: var(--chip-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.project-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+.project-link svg {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--transition);
+}
+
+.project-link:hover {
+  color: var(--accent);
+}
+
+.project-link:hover svg {
+  transform: translate(2px, -2px);
+}

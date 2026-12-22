@@ -1,0 +1,108 @@
+/* ==========================================================================
+   theme.css
+   Light theme. Dark is the default on :root (base.css); this file swaps the
+   design tokens when <html data-theme="light"> is set (by the theme switch,
+   or automatically when "System" mode resolves to a light OS preference).
+   ========================================================================== */
+
+:root[data-theme="light"] {
+  /* Surfaces */
+  --bg: #f4f7f9;
+  --bg-alt: #eaf0f4;
+  --surface: #ffffff;
+  --surface-2: #f1f5f8;
+  --border: rgba(10, 25, 40, 0.09);
+  --border-strong: rgba(10, 25, 40, 0.16);
+
+  /* Text */
+  --text: #0e1a24;
+  --text-muted: #4b5c6d;
+  --text-dim: #5c6d7e;
+
+  /* Accent (darker teal so text keeps good contrast on light surfaces) */
+  --accent: #0b7d70;
+  --accent-light: #096a5f;
+  --accent-dark: #ffffff; /* text placed on top of accent surfaces */
+  --accent-soft: rgba(11, 125, 112, 0.1);
+  --accent-glow: rgba(11, 125, 112, 0.28);
+  --accent-border: rgba(11, 125, 112, 0.35);
+  --accent-border-soft: rgba(11, 125, 112, 0.28);
+  --accent-tint: rgba(11, 125, 112, 0.07);
+  --gradient: linear-gradient(120deg, #0b8f7c 0%, #0c7192 100%);
+
+  /* Effects */
+  --shadow: 0 24px 50px -28px rgba(13, 30, 45, 0.25);
+
+  /* Components */
+  --header-bg: rgba(244, 247, 249, 0.85);
+  --header-shadow: 0 12px 30px -22px rgba(13, 30, 45, 0.35);
+  --nav-bg: rgba(255, 255, 255, 0.98);
+  --nav-hover-bg: rgba(10, 25, 40, 0.05);
+  --overlay-bg: rgba(13, 25, 35, 0.45);
+  --footer-bg: #e7eef3;
+  --card-bg: linear-gradient(180deg, #ffffff, #fbfdfe);
+  --card-hover-shadow: 0 28px 50px -28px rgba(13, 30, 45, 0.28);
+  --tool-bg: rgba(10, 25, 40, 0.05);
+  --chip-bg: rgba(10, 25, 40, 0.04);
+  --chip-text: #2b3c4d;
+  --input-bg: #f6f9fb;
+  --input-bg-focus: #ffffff;
+  --placeholder: #8295a6;
+  --grid-line: rgba(10, 25, 40, 0.05);
+
+  /* Status */
+  --success-text: #0a6b5e;
+  --error-text: #a3241c;
+  --error-border: #d64545;
+  --error-hint: #b3261e;
+  --error-bg: rgba(190, 40, 40, 0.07);
+
+  /* Scrollbar */
+  --scroll-thumb: #c2d0db;
+  --scroll-thumb-hover: #a6b8c7;
+}
+
+/* ---------- Hero background tones soften for light ---------- */
+:root[data-theme="light"] .glow-1 {
+  background: rgba(16, 170, 150, 0.16);
+}
+
+:root[data-theme="light"] .glow-2 {
+  background: rgba(60, 150, 215, 0.1);
+}
+
+/* ---------- Brand logo: reveal its dark tile instead of screen-blending ---------- */
+:root[data-theme="light"] .brand-logo {
+  mix-blend-mode: normal;
+  box-shadow: 0 6px 16px -8px rgba(13, 30, 45, 0.45);
+}
+
+/* ---------- About showcase stays dark in both themes (keeps the logo crisp) ---------- */
+:root[data-theme="light"] .about-frame {
+  background: radial-gradient(circle at 30% 20%, rgba(25, 227, 194, 0.18), transparent 55%),
+    linear-gradient(160deg, #131c28, #0a0f16);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="light"] .about-tag-1 {
+  color: #35f2d5;
+  border-color: rgba(53, 242, 213, 0.35);
+}
+
+:root[data-theme="light"] .about-tag-2 {
+  color: #92a0b3;
+}
+
+/* ---------- Keep the dark ornament tiles legible on white cards ---------- */
+:root[data-theme="light"] .project-card,
+:root[data-theme="light"] .skill-card,
+:root[data-theme="light"] .contact-form {
+  box-shadow: 0 18px 40px -30px rgba(13, 30, 45, 0.3);
+}
+
+/* ---------- Mobile nav panel shadow is softer on light ---------- */
+@media (max-width: 1024px) {
+  :root[data-theme="light"] .nav {
+    box-shadow: 0 26px 50px -22px rgba(13, 30, 45, 0.35);
+  }
+}

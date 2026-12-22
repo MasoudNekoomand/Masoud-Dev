@@ -1,0 +1,504 @@
+/* ==========================================================================
+   responsive.css
+   Media queries for every section. Loaded last so it can override the
+   per-section stylesheets above.
+   Breakpoints: 1100 / 992 / 900 / 768 / 640 / 480 / 380
+   ========================================================================== */
+
+/* ---------- 1100px: tighten large layouts ---------- */
+@media (max-width: 1100px) {
+  .hero-inner {
+    gap: 3rem;
+  }
+
+  .about-grid {
+    gap: 3rem;
+  }
+
+  .contact-grid {
+    gap: 2.5rem;
+  }
+
+  .footer-inner {
+    gap: 2.25rem;
+  }
+}
+
+/* ---------- 992px: stack two-column sections ---------- */
+@media (max-width: 992px) {
+  .section {
+    padding: 92px 0;
+  }
+
+  /* Hero becomes a centered single column */
+  .hero {
+    padding: calc(var(--header-h) + 48px) 0 88px;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-role {
+    justify-content: center;
+  }
+
+  .hero-desc {
+    margin-inline: auto;
+  }
+
+  .hero-actions,
+  .hero-socials {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 500px;
+    min-height: 0;
+    margin-inline: auto;
+    padding: 30px 34px 88px;
+  }
+
+  .hero-emblem {
+    left: 4px;
+    bottom: -30px;
+  }
+
+  .chip-1 {
+    top: 0;
+    right: 8px;
+  }
+
+  .chip-2 {
+    right: 0;
+    bottom: 74px;
+  }
+
+  .scroll-hint {
+    display: none;
+  }
+
+  /* About */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about-visual {
+    width: 100%;
+    max-width: 540px;
+    margin-inline: auto;
+  }
+
+  /* Skills: 2 columns, last card spans full width */
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skill-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Projects: 2 columns */
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Contact */
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+  }
+
+  /* Footer */
+  .footer-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- 1024px: mobile navigation ---------- */
+@media (max-width: 1024px) {
+  :root {
+    --header-h: 68px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 20px;
+    right: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+    padding: 1rem;
+    background: var(--nav-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(25, 227, 194, 0.04);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.98);
+    transform-origin: top right;
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease),
+      visibility 0.3s var(--ease);
+  }
+
+  html[dir="rtl"] .nav {
+    transform-origin: top left;
+  }
+
+  .nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2rem;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border-radius: 10px;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-link:hover {
+    background: var(--nav-hover-bg);
+  }
+
+  .nav-link.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .nav-tools {
+    justify-content: center;
+    padding: 0.15rem 0 0.3rem;
+  }
+
+  .nav-cta {
+    width: 100%;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+  }
+}
+
+/* ---------- 1180px: slightly denser header on small laptops ---------- */
+@media (min-width: 1025px) and (max-width: 1180px) {
+  .site-header .container {
+    padding-inline: 20px;
+  }
+
+  .nav {
+    gap: 0.7rem;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .brand-text {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- 768px: tablets ---------- */
+@media (max-width: 768px) {
+  .section {
+    padding: 82px 0;
+  }
+
+  .section-head {
+    margin-bottom: 2.75rem;
+  }
+
+  .brand-logo {
+    width: 58px;
+    height: 38px;
+  }
+
+  .contact-form {
+    padding: 1.6rem;
+  }
+}
+
+/* ---------- 640px: large phones ---------- */
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 20px;
+  }
+
+  .section {
+    padding: 74px 0;
+  }
+
+  .section-head {
+    margin-bottom: 2.4rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+  }
+
+  /* Hero */
+  .hero {
+    padding: calc(var(--header-h) + 36px) 0 70px;
+  }
+
+  .hero-badge {
+    font-size: 0.74rem;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+  }
+
+  .hero-visual {
+    padding: 26px 12px 88px;
+  }
+
+  .code-body {
+    padding: 1.1rem 1.1rem 1.3rem;
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+
+  .hero-emblem {
+    left: 50%;
+    bottom: -30px;
+    width: 100px;
+    height: 100px;
+    border-radius: 22px;
+    transform: translateX(-50%);
+  }
+
+  .hero-emblem::before {
+    inset: -11px;
+    border-radius: 30px;
+  }
+
+  .emblem-img {
+    width: 76px;
+    height: 76px;
+    border-radius: 14px;
+  }
+
+  .chip-1 {
+    top: -4px;
+    right: -4px;
+    font-size: 0.7rem;
+  }
+
+  .chip-2 {
+    display: none;
+  }
+
+  /* About */
+  .about-grid {
+    gap: 2.5rem;
+  }
+
+  .about-tag {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.65rem;
+  }
+
+  .about-tag-1 {
+    top: 12px;
+    left: 12px;
+  }
+
+  .about-tag-2 {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .stat {
+    padding: 1rem 0.5rem;
+  }
+
+  .stat-number {
+    font-size: 1.6rem;
+  }
+
+  .stat-label {
+    font-size: 0.74rem;
+  }
+
+  /* Skills + projects become single column */
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card:last-child {
+    grid-column: auto;
+  }
+
+  .skill-card {
+    padding: 1.7rem 1.4rem;
+  }
+
+  .project-filters {
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  /* Contact */
+  .contact-form {
+    padding: 1.4rem;
+    border-radius: 18px;
+  }
+
+  .contact-item {
+    padding: 0.9rem;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding-top: 3rem;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    padding-bottom: 2.2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 1.3rem;
+    padding-bottom: 1.3rem;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* ---------- 480px: small phones ---------- */
+@media (max-width: 480px) {
+  .brand-text {
+    font-size: 1rem;
+  }
+
+  .brand-last {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 10.5vw, 2.6rem);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-socials::before {
+    display: none;
+  }
+
+  .code-body {
+    font-size: 0.72rem;
+  }
+
+  .hero-emblem {
+    width: 86px;
+    height: 86px;
+  }
+
+  .emblem-img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .about-info {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px; /* prevents zoom on focus in iOS */
+  }
+}
+
+/* ---------- 380px: very small phones ---------- */
+@media (max-width: 380px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .about-stats {
+    gap: 0.5rem;
+  }
+
+  .stat {
+    padding: 0.85rem 0.3rem;
+  }
+
+  .stat-number {
+    font-size: 1.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+  }
+
+  .contact-form {
+    padding: 1.15rem;
+  }
+
+  .nav {
+    left: 12px;
+    right: 12px;
+  }
+}
